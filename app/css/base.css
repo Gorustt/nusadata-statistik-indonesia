@@ -1,0 +1,122 @@
+/* NusaData — base: tokens, layout, header, nav, footer, theme. */
+
+:root {
+  --paper: #faf7f0;
+  --surface: #ffffff;
+  --surface-2: #f0ebe0;
+  --ink: #1a2e28;
+  --ink-soft: #44564f;
+  --line: #d9d2c2;
+  --green: #0c4a3c;
+  --green-2: #0e7a64;
+  --header-bg: #0c4a3c;
+  --accent-bg: #0c4a3c;
+  --on-accent: #ffffff;
+  --gold: #d9a441;
+  --gold-soft: #f3dfae;
+  --teal: #2a9d8f;
+  --red: #b3402e;
+  --focus: #8a5a00;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(26 46 40 / 0.08), 0 4px 16px rgb(26 46 40 / 0.07);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  --paper: #0f1f1a;
+  --surface: #16261f;
+  --surface-2: #1e322a;
+  --ink: #eef4ef;
+  --ink-soft: #b3c4b8;
+  --line: #2c4238;
+  --green: #7fc9ae;
+  --green-2: #5fb89f;
+  --header-bg: #0a2e26;
+  --accent-bg: #7fc9ae;
+  --on-accent: #10201b;
+  --gold: #e8b95c;
+  --gold-soft: #3a2f14;
+  --teal: #5cc0b2;
+  --red: #e88a76;
+  --focus: #ffd479;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 16px rgb(0 0 0 / 0.3);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0.4em 0 0.3em; }
+h2 { font-size: 1.45rem; margin: 1.6em 0 0.5em; }
+h3 { font-size: 1.15rem; margin: 1.2em 0 0.4em; }
+p { margin: 0.5em 0 0.9em; }
+a { color: var(--green-2); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 10;
+  background: var(--green); color: #fff; padding: 8px 14px; border-radius: 8px;
+}
+.skip-link:focus { top: 12px; color: #fff; }
+
+.site-header {
+  background: var(--header-bg);
+  color: #fff;
+  position: sticky; top: 0; z-index: 5;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.15);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 60px; padding-top: 6px; padding-bottom: 6px;
+}
+.wordmark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.wordmark-mark {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px;
+  background: var(--gold); color: #23180a; font-weight: 800; font-size: 1.25rem;
+}
+.wordmark-text { font-weight: 800; font-size: 1.25rem; line-height: 1.05; }
+.wordmark-text small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #cfe3d8; }
+.site-nav { display: flex; gap: 2px; margin-left: auto; flex-wrap: wrap; }
+.site-nav a {
+  color: #e6f0ea; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  padding: 7px 11px; border-radius: 8px;
+}
+.site-nav a:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+.site-nav a[aria-current="page"] { background: var(--gold); color: #23180a; }
+.theme-toggle {
+  border: 1px solid rgb(255 255 255 / 0.45); background: transparent; color: #fff;
+  border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+.theme-toggle:hover { background: rgb(255 255 255 / 0.12); }
+
+main { padding: 28px 20px 40px; }
+.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 62ch; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 34px; color: var(--ink-soft); font-size: 0.95rem; }
+.site-footer .fineprint { font-size: 0.85rem; }
+
+.source-note { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.4em; }
+.source-note strong { color: var(--ink); }
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .header-inner { flex-wrap: wrap; row-gap: 6px; }
+  .site-nav { order: 3; margin-left: 0; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .site-nav a { white-space: nowrap; }
+  .theme-toggle { margin-left: auto; }
+  main { padding-top: 20px; }
+}
